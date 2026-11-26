@@ -1,3 +1,4 @@
+// brute force
 class Solution {
   public:
     vector<int> twoSum(vector<int> &nums, int target) {
@@ -10,6 +11,25 @@ class Solution {
                     return {i, j};
                 }
             }
+        }
+        return {};
+    }
+};
+
+// using a hash map
+class Solution {
+  public:
+    vector<int> twoSum(vector<int> &nums, int target) {
+        unordered_map<int, int> hmap;
+
+        for (int i = 0; i < nums.size(); i++) {
+            int diff = target - nums[i];
+
+            if (hmap.find(diff) != hmap.end()) {
+                return {hmap[diff], i};
+            }
+
+            hmap[nums[i]] = i;
         }
         return {};
     }
