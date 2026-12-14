@@ -33,29 +33,27 @@ class Solution {
     bool isPalindrome(ListNode *head) {
         ListNode *slow = head;
         ListNode *fast = head;
-
-        while (fast && fast->next) {
-            fast = fast->next->next;
+        while (fast != NULL && fast->next != NULL) {
             slow = slow->next;
+            fast = fast->next->next;
         }
 
-        ListNode *prev = NULL;
-        while (slow) {
-            ListNode *temp = slow->next;
+        ListNode *prev = nullptr;
+        while (slow != NULL) {
+            ListNode *tmp = slow->next;
             slow->next = prev;
             prev = slow;
-            slow = temp;
+            slow = tmp;
         }
-
-        ListNode *first = head;
-        ListNode *second = prev;
-
-        while (second) {
-            if (first->val != second->val) {
+        // unnecessary tbh
+        // ListNode* first=head;
+        // ListNode* second=prev;/
+        while (prev != NULL) {
+            if (head->val != prev->val) {
                 return false;
             }
-            first = first->next;
-            second = second->next;
+            head = head->next;
+            prev = prev->next;
         }
         return true;
     }
