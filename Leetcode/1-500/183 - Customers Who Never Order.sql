@@ -1,12 +1,7 @@
 -- somewhat inefficient
--- select name as customers
--- from customers
--- where id not in (
---         select customerid
---         from orders
---     )
+-- select name as customers from customers where id not in (select customerid from orders)
 -- more efficient and concise
-select customers.name
+select customers.name as Customers
 from customers
     left join orders on customers.id = orders.customerid
 where orders.id is null
