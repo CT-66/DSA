@@ -1,6 +1,6 @@
 class Solution {
-public:
-    vector<string> findRelativeRanks(vector<int>& score) {
+  public:
+    vector<string> findRelativeRanks(vector<int> &score) {
         vector<int> sorted = score;
 
         sort(sorted.begin(), sorted.end(), greater<int>());
