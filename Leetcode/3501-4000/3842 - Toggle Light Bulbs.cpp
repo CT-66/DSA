@@ -21,6 +21,7 @@ class Solution {
 */
 
 // just using a vector instead
+// there's also no need to sort
 class Solution {
   public:
     vector<int> toggleLightBulbs(vector<int> &bulbs) {
@@ -34,7 +35,6 @@ class Solution {
                 res.push_back(i);
             }
         }
-        sort(res.begin(), res.end());
 
         return res;
     }
