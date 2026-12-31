@@ -25,6 +25,25 @@ public:
 };
 */
 
+// another funny solution
+/*
+class Solution {
+public:
+    int findCenter(vector<vector<int>>& edges) {
+        unordered_set<int> s;
+        for (auto& arr: edges) {
+            for (auto& val: arr) {
+                if (s.find(val)!=s.end()) {
+                    return val;
+                }
+                s.insert(val);
+            }
+        }
+        return -1;
+    }
+};
+*/
+
 // check just two pairs for common element
 class Solution {
   public:
